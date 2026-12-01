@@ -1,0 +1,39 @@
+{% extends 'layouts/client_base.html' %}
+
+{% block title %}Konfirmasi Booking - GlamBooking{% endblock %}
+
+{% block content %}
+<section class="page-hero-banner">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-tag">Booking Berhasil Dibuat</span>
+      <h1 class="page-title">Simpan Tautan Pesanan Anda</h1>
+      <p class="page-lead">
+        Karena sistem ini tidak menggunakan login, tautan unik pesanan di bawah ini adalah akses utama Anda untuk pembayaran DP, invoice, ubah jadwal, dan pembatalan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container" data-order-token="{{ order_token }}" id="konfirmasiRoot">
+    <div id="konfLoading" class="state-box">
+      <div class="state-spinner" aria-hidden="true"></div>
+      <p>Memuat detail konfirmasi pesanan...</p>
+    </div>
+
+    <div id="konfError" class="state-box is-error" hidden>
+      <h2>Pesanan Tidak Ditemukan</h2>
+      <p id="konfErrorMsg" style="margin: 0.5rem 0 1rem;"></p>
+      <a href="{{ url_for('client.lacak') }}" class="btn btn-solid-mauve btn-sm">Lacak Pesanan Manual</a>
+    </div>
+
+    <div id="konfContent" hidden></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/konfirmasi.js') }}"></script>
+{% endblock %}
+

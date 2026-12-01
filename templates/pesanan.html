@@ -1,0 +1,70 @@
+{% extends 'layouts/client_base.html' %}
+
+{% block title %}Detail Pesanan - GlamBooking{% endblock %}
+
+{% block content %}
+<section class="page-hero-banner no-print">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-tag">Halaman Pesanan Klien</span>
+      <h1 class="page-title">Status &amp; Pengelolaan Pesanan</h1>
+      <p class="page-lead">
+        Pantau status pesanan, unggah bukti pembayaran, unduh invoice resmi, ubah jadwal, atau ajukan pembatalan tanpa perlu login.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section no-print">
+  <div class="container" data-order-token="{{ order_token }}" id="pesananRoot">
+    <div id="orderLoadingState" class="state-box">
+      <div class="state-spinner" aria-hidden="true"></div>
+      <p>Memuat detail pesanan Anda...</p>
+    </div>
+
+    <div id="orderErrorState" class="state-box is-error" hidden>
+      <h2>Tautan Pesanan Tidak Ditemukan</h2>
+      <p id="orderErrorMsg" style="margin: 0.5rem 0 1rem;"></p>
+      <a href="{{ url_for('client.lacak') }}" class="btn btn-solid-mauve btn-sm">Lacak Pesanan dengan Kode</a>
+    </div>
+
+    <div id="orderContent" hidden></div>
+  </div>
+</section>
+
+<!-- Modal: Invoice Preview -->
+<div class="modal-backdrop no-print" id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+  <div class="modal-box modal-wide">
+    <button type="button" class="modal-close-btn" id="closeInvoiceModal" aria-label="Tutup invoice">&times;</button>
+    <div id="invoiceModalBody"></div>
+  </div>
+</div>
+
+<!-- Modal: Ubah Jadwal (Reschedule) -->
+<div class="modal-backdrop no-print" id="rescheduleModal" role="dialog" aria-modal="true" aria-labelledby="rescheduleModalTitle">
+  <div class="modal-box modal-wide">
+    <button type="button" class="modal-close-btn" id="closeRescheduleModal" aria-label="Tutup modal ubah jadwal">&times;</button>
+    <h2 id="rescheduleModalTitle" class="modal-title">Ubah Jadwal (Reschedule)</h2>
+    <p class="modal-desc" id="rescheduleRuleDesc"></p>
+    <div id="rescheduleModalBody"></div>
+  </div>
+</div>
+
+<!-- Modal: Batalkan Pesanan (Step-by-step) -->
+<div class="modal-backdrop no-print" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+  <div class="modal-box modal-wide">
+    <button type="button" class="modal-close-btn" id="closeCancelModal" aria-label="Tutup modal pembatalan">&times;</button>
+    <h2 id="cancelModalTitle" class="modal-title">Batalkan Pesanan</h2>
+    <p class="modal-desc">Tinjau rincian perhitungan potongan sesuai kebijakan sebelum mengonfirmasi pembatalan.</p>
+    <div id="cancelModalBody"></div>
+  </div>
+</div>
+
+<!-- Area Cetak Invoice Resmi (@media print) -->
+<div id="printInvoiceArea" class="print-only-invoice"></div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/pesanan.js') }}"></script>
+{% endblock %}
+

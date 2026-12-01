@@ -1,0 +1,65 @@
+{% extends 'layouts/client_base.html' %}
+
+{% block title %}Portofolio Karya - GlamBooking{% endblock %}
+
+{% block content %}
+<section class="page-hero-banner">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-tag">Portofolio Resmi</span>
+      <h1 class="page-title">Galeri Hasil Riasan</h1>
+      <p class="page-lead">
+        Jelajahi hasil karya <strong data-config-text="businessName">GlamBooking Studio</strong> berdasarkan kebutuhan acara Anda: Bridal, Wisuda, Engagement, Event, dan Photoshoot.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="clarity-strip" aria-label="Informasi Proses">
+      <div>
+        <div class="clarity-item-label">Posisi Anda</div>
+        <div class="clarity-item-value">Melihat referensi gaya riasan MUA</div>
+      </div>
+      <div>
+        <div class="clarity-item-label">Langkah Berikutnya</div>
+        <div class="clarity-item-value">Cek Paket &amp; Harga atau langsung pilih jadwal kosong</div>
+      </div>
+      <div>
+        <div class="clarity-item-label">Area Layanan MUA</div>
+        <div class="clarity-item-value" data-config-text="serviceArea">Jabodetabek</div>
+      </div>
+    </div>
+
+    <div class="portfolio-filters" role="group" aria-label="Filter Kategori Portofolio">
+      <button type="button" class="filter-chip active" data-category="Semua">Semua</button>
+      <button type="button" class="filter-chip" data-category="Bridal">Bridal</button>
+      <button type="button" class="filter-chip" data-category="Wisuda">Wisuda</button>
+      <button type="button" class="filter-chip" data-category="Engagement">Engagement</button>
+      <button type="button" class="filter-chip" data-category="Event">Event</button>
+      <button type="button" class="filter-chip" data-category="Photoshoot">Photoshoot</button>
+    </div>
+
+    <div id="portfolioContainer" class="portfolio-grid" aria-live="polite">
+      <div class="state-box" style="grid-column: 1 / -1;">
+        <div class="state-spinner" aria-hidden="true"></div>
+        <p>Memuat galeri portofolio...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Detail Karya -->
+<div class="modal-backdrop" id="portfolioDetailModal" role="dialog" aria-modal="true" aria-labelledby="pfModalTitle">
+  <div class="modal-box modal-wide">
+    <button type="button" class="modal-close-btn" id="closePfModal" aria-label="Tutup pratinjau">&times;</button>
+    <div id="pfModalBody"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/portofolio.js') }}"></script>
+{% endblock %}
+

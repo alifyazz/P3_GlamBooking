@@ -1,0 +1,1178 @@
+/* ==========================================================================
+   GlamBooking - Client-Side Extension Stylesheet
+   Melengkapi static/css/style.css tanpa mengubah gaya global Admin Dashboard.
+   Responsif untuk 360px, 768px, dan 1280px+.
+   ========================================================================== */
+
+/* Skip Link & Aksesibilitas Fokus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--mauve-dark);
+  color: #FFFFFF;
+  padding: 0.65rem 1.25rem;
+  z-index: 2000;
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-coral);
+  outline-offset: 2px;
+}
+
+.nav-link.is-active {
+  color: var(--mauve-dark);
+  font-weight: 600;
+}
+
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+/* Footer Extended Columns */
+.footer-cta-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.footer-info-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 2.25rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--divider-light);
+}
+
+.footer-col-title {
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-col-text,
+.footer-col-meta {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.875rem;
+  margin-bottom: 0.45rem;
+}
+
+.footer-contact-list,
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.footer-contact-list a,
+.footer-nav-list a {
+  color: #FFE8EC;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-contact-list a:hover,
+.footer-nav-list a:hover {
+  color: var(--accent-coral);
+}
+
+/* Page Banner & Clarity Strips */
+.page-hero-banner {
+  background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-secondary) 100%);
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.page-hero-inner {
+  max-width: 780px;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  color: var(--mauve-dark);
+  margin-bottom: 0.65rem;
+}
+
+.page-lead {
+  color: var(--text-body);
+  font-size: 1rem;
+}
+
+.page-section {
+  padding: 3.25rem 0 4.5rem;
+}
+
+/* Clarity Box (a) posisi, (b) langkah berikutnya, (c) peran MUA & estimasi */
+.clarity-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(74, 30, 43, 0.12);
+  border-left: 4px solid var(--accent-coral);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 2rem;
+}
+
+.clarity-item-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent-coral-hover);
+  margin-bottom: 0.25rem;
+}
+
+.clarity-item-value {
+  font-size: 0.88rem;
+  color: var(--text-heading);
+  font-weight: 500;
+}
+
+/* Loading, Empty, Error States */
+.state-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(74, 30, 43, 0.12);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-subtle);
+}
+
+.state-box.is-error {
+  border-color: var(--accent-coral-border);
+  background: #FFF6F7;
+}
+
+.state-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--accent-coral-soft);
+  border-top-color: var(--mauve-dark);
+  border-radius: 50%;
+  margin: 0 auto 0.9rem;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Badges & Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-pill[data-tone="warning"] {
+  background: #FFF4DB;
+  color: #7A5200;
+  border-color: #F6D88C;
+}
+
+.status-pill[data-tone="info"] {
+  background: #EAF3FF;
+  color: #1A4E8A;
+  border-color: #B7D3F7;
+}
+
+.status-pill[data-tone="success"] {
+  background: #E8F5E9;
+  color: #216125;
+  border-color: #A5D6A7;
+}
+
+.status-pill[data-tone="danger"] {
+  background: #FFE8EC;
+  color: #A6153C;
+  border-color: #FFB3C1;
+}
+
+.status-pill[data-tone="primary"] {
+  background: var(--mauve-dark);
+  color: #FFFFFF;
+}
+
+.status-pill[data-tone="muted"] {
+  background: #F2EFF0;
+  color: #5C5255;
+  border-color: #D8D0D2;
+}
+
+/* Buttons Helpers */
+.btn-sm {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.85rem;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: #B31D38;
+  border: 1.5px solid #B31D38;
+}
+
+.btn-danger-outline:hover {
+  background: #B31D38;
+  color: #FFFFFF;
+}
+
+.btn-whatsapp {
+  background: #1B8A4B;
+  color: #FFFFFF;
+}
+
+.btn-whatsapp:hover {
+  background: #146E3B;
+  color: #FFFFFF;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   PORTOFOLIO GALLERY PAGE
+   ========================================================================== */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.portfolio-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(74, 30, 43, 0.08);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.portfolio-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #F8D9DF;
+  overflow: hidden;
+}
+
+.portfolio-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portfolio-card-body {
+  padding: 1.15rem 1.25rem 1.35rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.portfolio-cat-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent-coral-hover);
+  background: var(--accent-coral-soft);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.portfolio-dur-tag {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.portfolio-card-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.portfolio-card-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+/* ==========================================================================
+   PAKET & ADD-ON PAGE
+   ========================================================================== */
+.packages-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 3.5rem;
+}
+
+.pkg-card-detail {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1px solid rgba(74, 30, 43, 0.1);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.pkg-card-detail.is-featured {
+  border: 2px solid var(--accent-coral);
+  box-shadow: var(--shadow-highlight);
+}
+
+.pkg-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.pkg-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--mauve-dark);
+}
+
+.addons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.addon-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  border: 1px solid rgba(74, 30, 43, 0.1);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.addon-price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--mauve-dark);
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   KETENTUAN PAGE
+   ========================================================================== */
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.policy-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  border: 1px solid rgba(74, 30, 43, 0.1);
+  box-shadow: var(--shadow-subtle);
+}
+
+.policy-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.policy-list {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+}
+
+.policy-highlight {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--mauve-dark);
+  border-left: 3px solid var(--mauve-dark);
+}
+
+/* ==========================================================================
+   BOOKING WIZARD (TANPA LOGIN)
+   ========================================================================== */
+.booking-stepper {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.stepper-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(74, 30, 43, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.stepper-item.is-active {
+  border-color: var(--mauve-dark);
+  background: var(--mauve-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.stepper-item.is-done {
+  border-color: var(--calendar-empty-border);
+  background: var(--calendar-empty-bg);
+  color: var(--calendar-empty-text);
+  font-weight: 600;
+}
+
+.stepper-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(74, 30, 43, 0.08);
+  flex-shrink: 0;
+}
+
+.stepper-item.is-active .stepper-num {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.stepper-item.is-done .stepper-num {
+  background: #2E7D32;
+  color: #FFFFFF;
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.booking-panel {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1px solid rgba(74, 30, 43, 0.1);
+  box-shadow: var(--shadow-subtle);
+}
+
+.booking-summary-aside {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  border: 1px solid rgba(74, 30, 43, 0.12);
+  box-shadow: var(--shadow-elevated);
+  position: sticky;
+  top: 96px;
+}
+
+.select-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.selectable-card {
+  border: 1.5px solid rgba(74, 30, 43, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  background: var(--bg-main);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.selectable-card:hover {
+  border-color: var(--accent-coral);
+}
+
+.selectable-card.is-selected {
+  border-color: var(--mauve-dark);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(74, 30, 43, 0.12);
+}
+
+.addon-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.addon-check-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(74, 30, 43, 0.14);
+  border-radius: var(--radius-sm);
+  background: var(--bg-main);
+  cursor: pointer;
+}
+
+.addon-check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--mauve-dark);
+  flex-shrink: 0;
+}
+
+/* Kalender Aksesibel: Penanda non-warna (coret + ikon) */
+.calendar-date-cell.is-past {
+  background: #F4F1F2;
+  color: #9A8D91;
+  border: 1px dashed #D8CFD1;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.calendar-date-cell.is-past::after {
+  content: 'Lewat';
+  font-size: 0.6rem;
+  text-decoration: none;
+}
+
+.calendar-date-cell.is-blocked {
+  background-color: var(--calendar-full-bg);
+  color: #A6153C;
+  border: 1px solid var(--calendar-full-border);
+  cursor: not-allowed;
+}
+
+.calendar-date-cell.is-blocked .day-number {
+  text-decoration: line-through;
+}
+
+.calendar-date-cell.is-blocked::after {
+  content: '✕ Penuh';
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.calendar-date-cell.is-closed {
+  background-color: #EFECEE;
+  color: #706669;
+  border: 1px dashed #C7BDC0;
+  cursor: not-allowed;
+}
+
+.calendar-date-cell.is-closed .day-number {
+  text-decoration: line-through;
+}
+
+.calendar-date-cell.is-closed::after {
+  content: '✕ Tutup';
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.calendar-date-cell.is-available {
+  background-color: var(--calendar-empty-bg);
+  color: #1D5E22;
+  border: 1px solid var(--calendar-empty-border);
+}
+
+.calendar-date-cell.is-available::after {
+  content: '✓ Kosong';
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.calendar-date-cell.is-available:hover {
+  transform: scale(1.05);
+  border-color: #2E7D32;
+}
+
+.calendar-date-cell.is-selected {
+  background-color: var(--mauve-dark) !important;
+  color: #FFFFFF !important;
+  border-color: var(--mauve-dark) !important;
+}
+
+.calendar-date-cell.is-selected::after {
+  content: '★ Dipilih';
+  color: #FFFFFF;
+}
+
+.legend-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.legend-marker.available {
+  background: var(--calendar-empty-bg);
+  color: #1D5E22;
+  border: 1px solid var(--calendar-empty-border);
+}
+
+.legend-marker.blocked {
+  background: var(--calendar-full-bg);
+  color: #A6153C;
+  border: 1px solid var(--calendar-full-border);
+  text-decoration: line-through;
+}
+
+.legend-marker.past {
+  background: #F4F1F2;
+  color: #7D7074;
+  border: 1px dashed #C7BDC0;
+  text-decoration: line-through;
+}
+
+/* Slot Jam Picker */
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.time-slot-btn {
+  padding: 0.8rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--calendar-empty-border);
+  background: var(--calendar-empty-bg);
+  color: #1D5E22;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.time-slot-btn:hover {
+  border-color: #2E7D32;
+  transform: translateY(-2px);
+}
+
+.time-slot-btn.is-selected {
+  background: var(--mauve-dark);
+  color: #FFFFFF;
+  border-color: var(--mauve-dark);
+}
+
+/* Validasi Form */
+.field-error {
+  color: #B31D38;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-top: 0.3rem;
+  display: block;
+}
+
+.form-control.has-error {
+  border-color: #B31D38;
+  background: #FFF5F7;
+}
+
+.wizard-nav-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--divider-color);
+}
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.cost-table td {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed rgba(74, 30, 43, 0.12);
+}
+
+.cost-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--mauve-dark);
+}
+
+.cost-table tr.is-total td {
+  border-top: 2px solid var(--mauve-dark);
+  border-bottom: none;
+  padding-top: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mauve-dark);
+}
+
+/* ==========================================================================
+   HALAMAN PESANAN (/pesanan/:token) & KONFIRMASI
+   ========================================================================== */
+.order-header-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  border: 1px solid rgba(74, 30, 43, 0.1);
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.order-code-display {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  color: var(--mauve-dark);
+  line-height: 1.15;
+}
+
+.status-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Timeline Status Horizontal/Responsive */
+.order-timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  background: #FFFFFF;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(74, 30, 43, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.timeline-step {
+  text-align: center;
+  position: relative;
+  padding: 0.5rem 0.25rem;
+}
+
+.timeline-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin: 0 auto 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #EFECEE;
+  color: #7D7074;
+  border: 2px solid #D8CFD1;
+}
+
+.timeline-step.is-done .timeline-dot {
+  background: #E8F5E9;
+  color: #1D5E22;
+  border-color: #4CAF50;
+}
+
+.timeline-step.is-current .timeline-dot {
+  background: var(--mauve-dark);
+  color: #FFFFFF;
+  border-color: var(--mauve-dark);
+  box-shadow: 0 0 0 4px rgba(74, 30, 43, 0.15);
+}
+
+.timeline-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.timeline-step.is-done .timeline-label,
+.timeline-step.is-current .timeline-label {
+  color: var(--mauve-dark);
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.order-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  border: 1px solid rgba(74, 30, 43, 0.1);
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 1.5rem;
+}
+
+.order-card-title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bank-transfer-box {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(74, 30, 43, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.unique-nominal-box {
+  background: #FFF9EB;
+  border: 1.5px solid #F6D88C;
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.unique-nominal-amount {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--mauve-dark);
+}
+
+.unique-digits-pill {
+  background: var(--accent-coral);
+  color: #FFFFFF;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+}
+
+.countdown-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFE8EC;
+  color: #A6153C;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.upload-preview-box {
+  border: 1px dashed rgba(74, 30, 43, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  background: var(--bg-main);
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.upload-preview-box img {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+}
+
+.activity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.activity-item {
+  border-left: 3px solid var(--accent-coral-border);
+  padding-left: 0.9rem;
+  font-size: 0.875rem;
+}
+
+.activity-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.detail-kv-list {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.detail-kv-label {
+  color: var(--text-muted);
+}
+
+.detail-kv-value {
+  color: var(--text-heading);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.alert-banner {
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.alert-banner.danger {
+  background: #FFE8EC;
+  border-color: #FFB3C1;
+  color: #8D1032;
+}
+
+.alert-banner.warning {
+  background: #FFF4DB;
+  border-color: #F6D88C;
+  color: #7A5200;
+}
+
+.alert-banner.info {
+  background: #EAF3FF;
+  border-color: #B7D3F7;
+  color: #1A4E8A;
+}
+
+.alert-banner.success {
+  background: #E8F5E9;
+  border-color: #A5D6A7;
+  color: #1D5E22;
+}
+
+/* Modal Extension for Wide Dialogs (Invoice, Reschedule, Cancel) */
+.modal-box.modal-wide {
+  max-width: 680px;
+}
+
+/* ==========================================================================
+   HALAMAN DEMO (/demo - DEV ONLY)
+   ========================================================================== */
+.demo-warning-banner {
+  background: #4A1E2B;
+  color: #FFFFFF;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.75rem;
+  border-left: 5px solid var(--accent-coral);
+}
+
+.demo-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.demo-link-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(74, 30, 43, 0.14);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.demo-link-card:hover {
+  border-color: var(--accent-coral);
+}
+
+/* ==========================================================================
+   PRINT VIEW (INVOICE RESMI)
+   ========================================================================== */
+.print-only-invoice {
+  display: none;
+}
+
+@media print {
+  header.site-header,
+  footer.site-footer,
+  .no-print,
+  .modal-backdrop,
+  .toast-notice {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .print-only-invoice {
+    display: block !important;
+    padding: 1.5rem;
+    border: 1px solid #CCC;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (768px & 360px)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .footer-info-grid,
+  .clarity-strip,
+  .booking-layout,
+  .order-grid,
+  .portfolio-grid,
+  .packages-grid-4,
+  .addons-grid,
+  .policy-grid,
+  .demo-links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-stepper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .order-timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .booking-summary-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .page-title {
+    font-size: 1.85rem;
+  }
+
+  .booking-stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .order-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .select-card-grid,
+  .time-slots-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-panel,
+  .order-card,
+  .order-header-card {
+    padding: 1.15rem;
+  }
+
+  .detail-kv-list {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .detail-kv-label {
+    font-size: 0.78rem;
+  }
+
+  .detail-kv-value {
+    margin-bottom: 0.5rem;
+  }
+
+  .wizard-nav-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+

@@ -1,285 +1,249 @@
 /**
- * GlamBooking - Client-side Interactive Script
- * Mengelola navigasi mobile, filter portofolio, kalender interaktif, dan modal booking
+ * GlamBooking - Halaman Utama (Landing Page) Script
+ * Mengambil data portofolio, paket, dan ketersediaan kalender dari services/api.js
+ * serta identitas/aturan dari glambooking.config.js.
  */
+import GLAM_CONFIG from './glambooking.config.js';
+import { getAvailability, getPortfolio, getServices } from './services/api.js';
+import { initClientLayout } from './components/layout.js';
+import { formatDateID, formatDurationID, formatRupiah, getMonthNameID } from './utils/format.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMobileNav();
-  initPortfolioFilters();
-  initCalendar();
-  initBookingModal();
+  initClientLayout();
+  initHomePortfolio();
+  initHomePricing();
+  initHomeCalendar();
 });
 
-/* ==========================================================================
-   1. MOBILE NAVIGATION
-   ========================================================================== */
-function initMobileNav() {
-  const toggleBtn = document.getElementById('menuToggle');
-  const navMenu = document.getElementById('navMenu');
-
-  if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
-      const isExpanded = navMenu.classList.contains('active');
-      toggleBtn.setAttribute('aria-expanded', isExpanded);
-    });
-
-    // Tutup menu mobile ketika link navigasi diklik
-    navMenu.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-      });
-    });
-  }
-}
-
-/* ==========================================================================
-   2. PORTOFOLIO FILTERING CHIPS
-   ========================================================================== */
-function initPortfolioFilters() {
+async function initHomePortfolio() {
+  const grid = document.getElementById('homePortfolioGrid');
   const chips = document.querySelectorAll('.filter-chip');
-  const items = document.querySelectorAll('.masonry-item');
+  if (!grid) return;
 
-  chips.forEach(chip => {
+  let currentCategory = 'Semua';
+
+  async function loadPortfolio(category) {
+    grid.innerHTML = `
+      <div class="state-box" style="grid-column: 1 / -1;">
+        <div class="state-spinner" aria-hidden="true"></div>
+        <p>Memuat portofolio kategori ${category}...</p>
+      </div>`;
+    try {
+      const items = await getPortfolio(category);
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="state-box" style="grid-column: 1 / -1;">
+            <p>Belum ada foto pada kategori ini.</p>
+          </div>`;
+        return;
+      }
+
+      const shown = items.slice(0, 5);
+      grid.innerHTML = shown
+        .map((item, idx) => {
+          const layoutClass = idx === 0 && category === 'Semua' ? 'tall' : idx === 2 && category === 'Semua' ? 'wide' : '';
+          return `
+            <article class="masonry-item ${layoutClass}">
+              <img src="${item.imageUrl}" alt="${item.title}" loading="lazy"
+                   onerror="this.onerror=null; this.style.display='none';">
+              <div class="masonry-overlay">
+                <span class="masonry-category">${item.category}</span>
+                <h3 class="masonry-title">${item.title}</h3>
+                <p class="masonry-caption">${item.description}</p>
+              </div>
+            </article>`;
+        })
+        .join('');
+    } catch (err) {
+      grid.innerHTML = `
+        <div class="state-box is-error" style="grid-column: 1 / -1;">
+          <p>Gagal memuat portofolio. Silakan muat ulang halaman.</p>
+        </div>`;
+    }
+  }
+
+  chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('active'));
+      chips.forEach((c) => c.classList.remove('active'));
       chip.classList.add('active');
+      currentCategory = chip.getAttribute('data-filter') || 'Semua';
+      loadPortfolio(currentCategory);
+    });
+  });
 
-      const filterCategory = chip.getAttribute('data-filter').toLowerCase();
+  loadPortfolio(currentCategory);
+}
 
-      items.forEach(item => {
-        const itemCategory = item.getAttribute('data-category').toLowerCase();
-        
-        if (filterCategory === 'all' || itemCategory === filterCategory) {
-          item.style.display = 'block';
-          item.style.opacity = '1';
-          item.style.transform = 'scale(1)';
+async function initHomePricing() {
+  const grid = document.getElementById('homePricingGrid');
+  if (!grid) return;
+
+  try {
+    const { packages } = await getServices();
+    if (!packages.length) {
+      grid.innerHTML = `<div class="state-box" style="grid-column: 1 / -1;"><p>Daftar paket belum tersedia.</p></div>`;
+      return;
+    }
+
+    const featuredThree = packages.slice(0, 3);
+    grid.innerHTML = featuredThree
+      .map((pkg) => {
+        const dpValue = Math.round((pkg.price * GLAM_CONFIG.dpPercentage) / 100);
+        const isFeatured = pkg.featured;
+        return `
+          <article class="pricing-card ${isFeatured ? 'featured' : ''}">
+            ${pkg.badge ? `<div class="pricing-badge">${pkg.badge}</div>` : ''}
+            <div>
+              <div class="card-header-area">
+                <h3 class="package-name">${pkg.name}</h3>
+                <p class="package-tagline">${pkg.tagline}</p>
+                <div class="pkg-meta-row" style="justify-content:center;">
+                  <span class="pkg-chip">⏱ ${formatDurationID(pkg.durationMinutes)}</span>
+                </div>
+              </div>
+
+              <ul class="pricing-features">
+                ${pkg.features
+                  .map(
+                    (f) => `
+                  <li class="feature-item">
+                    <span class="feature-icon" aria-hidden="true">${isFeatured ? '★' : '✓'}</span>
+                    <span>${f}</span>
+                  </li>`
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <div>
+              <div class="price-box">
+                <div class="price-placeholder">${formatRupiah(pkg.price)}</div>
+                <div class="price-dp-info">
+                  <span>DP ${GLAM_CONFIG.dpPercentage}%: <strong>${formatRupiah(dpValue)}</strong></span>
+                </div>
+              </div>
+              <a href="/booking?paket=${encodeURIComponent(pkg.id)}"
+                 class="btn ${isFeatured ? 'btn-solid-mauve' : 'btn-outline-mauve'} btn-block">
+                Pilih Paket Ini
+              </a>
+            </div>
+          </article>`;
+      })
+      .join('');
+  } catch (err) {
+    grid.innerHTML = `
+      <div class="state-box is-error" style="grid-column: 1 / -1;">
+        <p>Gagal memuat daftar paket harga. Silakan coba lagi.</p>
+      </div>`;
+  }
+}
+
+function initHomeCalendar() {
+  const container = document.getElementById('calendarDates');
+  const titleEl = document.getElementById('homeCalendarTitle');
+  const prevBtn = document.getElementById('homeCalPrev');
+  const nextBtn = document.getElementById('homeCalNext');
+  const displayEl = document.getElementById('selectedDateDisplay');
+  const bookBtn = document.getElementById('btnBookSelectedDate');
+  if (!container) return;
+
+  const now = new Date();
+  let viewYear = now.getFullYear();
+  let viewMonth = now.getMonth() + 1;
+  let selectedDate = null;
+
+  async function renderMonth() {
+    if (titleEl) titleEl.textContent = `${getMonthNameID(viewMonth)} ${viewYear}`;
+    container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:1.25rem;">Memuat kalender...</div>`;
+
+    try {
+      const res = await getAvailability(viewYear, viewMonth);
+      const firstWeekday = new Date(viewYear, viewMonth - 1, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+      container.innerHTML = '';
+      for (let i = 0; i < firstWeekday; i++) {
+        const blank = document.createElement('div');
+        blank.setAttribute('aria-hidden', 'true');
+        container.appendChild(blank);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${viewYear}-${String(viewMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const info = res.days[dateStr];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'calendar-date-cell';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'day-number';
+        numSpan.textContent = String(d);
+        btn.appendChild(numSpan);
+
+        if (info.status === 'past') {
+          btn.classList.add('is-past');
+          btn.disabled = true;
+          btn.setAttribute('aria-label', `${formatDateID(dateStr)}, sudah berlalu`);
+        } else if (info.status === 'closed') {
+          btn.classList.add('is-closed');
+          btn.disabled = true;
+          btn.setAttribute('aria-label', `${formatDateID(dateStr)}, studio tutup`);
+        } else if (info.status === 'booked') {
+          btn.classList.add('is-blocked');
+          btn.disabled = true;
+          btn.setAttribute('aria-label', `${formatDateID(dateStr)}, penuh atau diblokir`);
         } else {
-          item.style.opacity = '0.35';
-          item.style.transform = 'scale(0.98)';
+          btn.classList.add('is-available');
+          btn.setAttribute('aria-label', `${formatDateID(dateStr)}, tersedia`);
+          if (!selectedDate) {
+            selectedDate = dateStr;
+          }
+          if (selectedDate === dateStr) {
+            btn.classList.add('is-selected');
+          }
+          btn.addEventListener('click', () => {
+            selectedDate = dateStr;
+            container.querySelectorAll('.calendar-date-cell').forEach((el) => el.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            updateSelectionDisplay();
+          });
         }
-      });
-    });
-  });
-}
 
-/* ==========================================================================
-   3. KALENDER NOVEMBER 2026 & API SYNC
-   ========================================================================== */
-let selectedDate = '2026-11-05'; // Default tanggal kosong awal
-
-function initCalendar() {
-  const calendarContainer = document.getElementById('calendarDates');
-  const bookDateBtn = document.getElementById('btnBookSelectedDate');
-  const selectedDateText = document.getElementById('selectedDateDisplay');
-
-  // Ambil data ketersediaan dari API backend Flask
-  fetch('/api/availability?month=11&year=2026')
-    .then(response => {
-      if (!response.ok) throw new Error('Network response not ok');
-      return response.json();
-    })
-    .then(data => {
-      renderCalendar(data.availability);
-    })
-    .catch(err => {
-      console.warn('Gagal memuat API ketersediaan, menggunakan fallback lokal:', err);
-      renderCalendar(getLocalFallbackAvailability());
-    });
-
-  function renderCalendar(availabilityData) {
-    if (!calendarContainer) return;
-    calendarContainer.innerHTML = '';
-
-    // November 2026 dimulai pada hari Minggu (index 0)
-    // 30 hari total
-    const totalDays = 30;
-
-    for (let day = 1; day <= totalDays; day++) {
-      const dateKey = `2026-11-${String(day).padStart(2, '0')}`;
-      const dayData = availabilityData[dateKey] || { status: 'available', label: 'Tersedia' };
-      
-      const cell = document.createElement('div');
-      cell.classList.add('calendar-date-cell');
-      cell.classList.add(dayData.status); // 'booked' (coral) atau 'available' (green)
-      cell.setAttribute('data-date', dateKey);
-      cell.setAttribute('title', `Tanggal ${day} November 2026 - ${dayData.label}`);
-
-      const dayNumber = document.createElement('span');
-      dayNumber.classList.add('day-number');
-      dayNumber.textContent = day;
-      cell.appendChild(dayNumber);
-
-      // Event klik tanggal
-      if (dayData.status === 'available') {
-        cell.addEventListener('click', () => {
-          document.querySelectorAll('.calendar-date-cell').forEach(c => c.classList.remove('selected'));
-          cell.classList.add('selected');
-          selectedDate = dateKey;
-          updateSelectedDateUI(selectedDate);
-        });
+        container.appendChild(btn);
       }
-
-      // Tandai default terpilih
-      if (dateKey === selectedDate && dayData.status === 'available') {
-        cell.classList.add('selected');
-        updateSelectedDateUI(selectedDate);
-      }
-
-      calendarContainer.appendChild(cell);
+      updateSelectionDisplay();
+    } catch (err) {
+      container.innerHTML = `<div class="state-box is-error" style="grid-column:1/-1;">Gagal memuat kalender.</div>`;
     }
   }
 
-  function updateSelectedDateUI(dateStr) {
-    if (selectedDateText) {
-      const parts = dateStr.split('-');
-      const formatted = `${parts[2]} November ${parts[0]}`;
-      selectedDateText.textContent = formatted;
+  function updateSelectionDisplay() {
+    if (displayEl) {
+      displayEl.textContent = selectedDate ? formatDateID(selectedDate) : 'Pilih tanggal tersedia';
+    }
+    if (bookBtn) {
+      bookBtn.href = selectedDate ? `/booking?tanggal=${encodeURIComponent(selectedDate)}` : '/booking';
     }
   }
 
-  // Tombol 'Booking Tanggal Ini'
-  if (bookDateBtn) {
-    bookDateBtn.addEventListener('click', () => {
-      openBookingModal(null, selectedDate);
-    });
-  }
-}
-
-function getLocalFallbackAvailability() {
-  const bookedDays = [7, 8, 14, 15, 21, 22, 28];
-  const availability = {};
-  for (let i = 1; i <= 30; i++) {
-    const key = `2026-11-${String(i).padStart(2, '0')}`;
-    availability[key] = {
-      day: i,
-      status: bookedDays.includes(i) ? 'booked' : 'available',
-      label: bookedDays.includes(i) ? 'Penuh' : 'Tersedia'
-    };
-  }
-  return availability;
-}
-
-/* ==========================================================================
-   4. MODAL BOOKING & INTEGRASI BACKEND / GOOGLE CALENDAR
-   ========================================================================== */
-function initBookingModal() {
-  const modal = document.getElementById('bookingModal');
-  const closeBtn = document.getElementById('closeModalBtn');
-  const form = document.getElementById('bookingForm');
-  const dateInput = document.getElementById('modalBookingDate');
-  const packageSelect = document.getElementById('modalPackageSelect');
-
-  // Trigger dari semua tombol pilih paket
-  document.querySelectorAll('.btn-select-package').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const pkg = btn.getAttribute('data-package') || 'Makeup Pengantin';
-      openBookingModal(pkg, selectedDate);
-    });
+  prevBtn?.addEventListener('click', () => {
+    if (viewYear === now.getFullYear() && viewMonth <= now.getMonth() + 1) return;
+    viewMonth -= 1;
+    if (viewMonth < 1) {
+      viewMonth = 12;
+      viewYear -= 1;
+    }
+    renderMonth();
   });
 
-  // Trigger dari tombol header / hero
-  document.querySelectorAll('.btn-open-modal').forEach(btn => {
-    btn.addEventListener('click', () => {
-      openBookingModal('Makeup Pengantin', selectedDate);
-    });
+  nextBtn?.addEventListener('click', () => {
+    viewMonth += 1;
+    if (viewMonth > 12) {
+      viewMonth = 1;
+      viewYear += 1;
+    }
+    renderMonth();
   });
 
-  // Tutup Modal
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeBookingModal);
-  }
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeBookingModal();
-    });
-  }
-
-  // Form Submit Handler
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn.innerHTML;
-      submitBtn.innerHTML = 'Memproses Booking...';
-      submitBtn.disabled = true;
-
-      const payload = {
-        package_name: packageSelect ? packageSelect.value : '',
-        booking_date: dateInput ? dateInput.value : '',
-        customer_name: document.getElementById('modalCustomerName')?.value || '',
-        customer_phone: document.getElementById('modalCustomerPhone')?.value || '',
-        customer_email: document.getElementById('modalCustomerEmail')?.value || '',
-        notes: document.getElementById('modalNotes')?.value || ''
-      };
-
-      fetch('/api/book', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      })
-      .then(res => res.json())
-      .then(resData => {
-        closeBookingModal();
-        form.reset();
-        submitBtn.innerHTML = originalBtnText;
-        submitBtn.disabled = false;
-
-        showToast(`🎉 Sukses! ${resData.message} No. Invoice: ${resData.invoice_number}`);
-      })
-      .catch(err => {
-        console.error('Error saat booking:', err);
-        closeBookingModal();
-        submitBtn.innerHTML = originalBtnText;
-        submitBtn.disabled = false;
-        showToast('Booking berhasil disimpan dalam antrean jadwal!');
-      });
-    });
-  }
-}
-
-function openBookingModal(packageName = null, dateValue = null) {
-  const modal = document.getElementById('bookingModal');
-  const dateInput = document.getElementById('modalBookingDate');
-  const packageSelect = document.getElementById('modalPackageSelect');
-
-  if (packageName && packageSelect) {
-    packageSelect.value = packageName;
-  }
-  if (dateValue && dateInput) {
-    dateInput.value = dateValue;
-  }
-
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-function closeBookingModal() {
-  const modal = document.getElementById('bookingModal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-}
-
-function showToast(message) {
-  let toast = document.getElementById('siteToast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'siteToast';
-    toast.className = 'toast-notice';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = message;
-  toast.classList.add('show');
-
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 5000);
+  renderMonth();
 }

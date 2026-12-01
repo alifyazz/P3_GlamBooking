@@ -13,6 +13,9 @@ from services import db_service
 app = Flask(__name__)
 app.config.from_object(Config)
 
+from routes_client import client_bp
+app.register_blueprint(client_bp)
+
 # Inisialisasi Database SQLite
 db_service.init_db()
 

@@ -1,0 +1,63 @@
+{% extends 'layouts/client_base.html' %}
+
+{% block title %}Paket dan Harga - GlamBooking{% endblock %}
+
+{% block content %}
+<section class="page-hero-banner">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-tag">Harga Transparan</span>
+      <h1 class="page-title">Paket Makeup &amp; Layanan Add-on</h1>
+      <p class="page-lead">
+        Lihat rincian harga paket, durasi pengerjaan, besaran DP, dan layanan tambahan sebelum Anda mengisi formulir pemesanan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="clarity-strip" aria-label="Informasi Proses">
+      <div>
+        <div class="clarity-item-label">Posisi Anda</div>
+        <div class="clarity-item-value">Memilih paket &amp; menghitung estimasi biaya</div>
+      </div>
+      <div>
+        <div class="clarity-item-label">Langkah Berikutnya</div>
+        <div class="clarity-item-value">Klik "Pilih Paket" untuk lanjut cek tanggal &amp; jam kosong</div>
+      </div>
+      <div>
+        <div class="clarity-item-label">Ketentuan DP</div>
+        <div class="clarity-item-value">DP <span data-config-text="dpPercentage">50</span>% dibayar setelah booking (<span data-config-text="dpDeadlineHours">24</span> jam)</div>
+      </div>
+    </div>
+
+    <div id="paketLoadingState" class="state-box">
+      <div class="state-spinner" aria-hidden="true"></div>
+      <p>Memuat daftar paket dan add-on...</p>
+    </div>
+
+    <div id="paketErrorState" class="state-box is-error" hidden>
+      <h2>Gagal Memuat Paket</h2>
+      <p id="paketErrorMessage" style="margin: 0.5rem 0 1rem;"></p>
+      <button type="button" class="btn btn-solid-mauve btn-sm" id="retryPaketBtn">Coba Lagi</button>
+    </div>
+
+    <div id="paketContent" hidden>
+      <h2 style="font-size: 1.75rem; margin-bottom: 1.25rem;">Daftar Paket Utama</h2>
+      <div id="packagesGrid" class="packages-grid-4"></div>
+
+      <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Layanan Tambahan (Add-on)</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+        Add-on dapat ditambahkan pada langkah pertama booking dan otomatis menambah total durasi serta rincian biaya.
+      </p>
+      <div id="addonsGrid" class="addons-grid"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/paket.js') }}"></script>
+{% endblock %}
+

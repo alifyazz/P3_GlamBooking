@@ -1,0 +1,40 @@
+<header class="site-header">
+  <div class="container">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="{{ url_for('home') }}" class="nav-brand" aria-label="Beranda GlamBooking">
+        <span class="brand-logo">GlamBooking<span class="brand-dot">.</span></span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li>
+          <a href="{{ url_for('client.portofolio') }}" class="nav-link {% if current_path == '/portofolio' %}is-active{% endif %}">Portofolio</a>
+        </li>
+        <li>
+          <a href="{{ url_for('client.paket') }}" class="nav-link {% if current_path == '/paket' %}is-active{% endif %}">Paket dan Harga</a>
+        </li>
+        <li>
+          <a href="{{ url_for('client.ketentuan') }}" class="nav-link {% if current_path == '/ketentuan' %}is-active{% endif %}">Ketentuan</a>
+        </li>
+        <li>
+          <a href="{{ url_for('client.lacak') }}" class="nav-link {% if current_path == '/lacak' %}is-active{% endif %}">Lacak Pesanan</a>
+        </li>
+        <li class="mobile-book-btn">
+          <a href="{{ url_for('client.booking') }}" class="btn btn-solid-mauve btn-block">Booking sekarang</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="{{ url_for('client.booking') }}" class="btn btn-solid-mauve">Booking sekarang</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+

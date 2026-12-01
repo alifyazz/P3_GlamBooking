@@ -1,0 +1,34 @@
+{% extends 'layouts/client_base.html' %}
+
+{% block title %}Ketentuan &amp; Kebijakan - GlamBooking{% endblock %}
+
+{% block content %}
+<section class="page-hero-banner">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-tag">Kebijakan Layanan</span>
+      <h1 class="page-title">Ketentuan Booking, Pembayaran, Ubah Jadwal &amp; Pembatalan</h1>
+      <p class="page-lead">
+        Seluruh angka kebijakan di bawah ini diambil langsung dari konfigurasi layanan <strong data-config-text="businessName">GlamBooking Studio</strong> agar jelas sebelum Anda memesan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div id="policyContainer" class="policy-grid">
+      <div class="state-box" style="grid-column: 1 / -1;">Memuat ketentuan layanan...</div>
+    </div>
+
+    <div style="margin-top: 2.5rem; text-align: center;">
+      <a href="{{ url_for('client.booking') }}" class="btn btn-solid-mauve">Saya Mengerti, Lanjut Booking</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/ketentuan.js') }}"></script>
+{% endblock %}
+

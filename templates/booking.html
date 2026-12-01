@@ -1,0 +1,216 @@
+{% extends 'layouts/client_base.html' %}
+
+{% block title %}Booking Jadwal - GlamBooking{% endblock %}
+
+{% block content %}
+<section class="page-hero-banner">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-tag">Pemesanan Tanpa Login</span>
+      <h1 class="page-title">Booking Jadwal MUA</h1>
+      <p class="page-lead">
+        Ikuti 6 langkah ringkas di bawah ini. Harga, durasi, dan jadwal tersedia dihitung otomatis sebelum Anda mengonfirmasi pemesanan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <!-- Clarity Strip -->
+    <div class="clarity-strip" id="bookingClarityStrip" aria-live="polite">
+      <div>
+        <div class="clarity-item-label">Posisi Anda</div>
+        <div class="clarity-item-value" id="clarityPosition">Langkah 1 dari 6: Memilih paket dan add-on</div>
+      </div>
+      <div>
+        <div class="clarity-item-label">Langkah Berikutnya</div>
+        <div class="clarity-item-value" id="clarityNext">Pilih tanggal acara di kalender bulanan</div>
+      </div>
+      <div>
+        <div class="clarity-item-label">Proses MUA &amp; Estimasi</div>
+        <div class="clarity-item-value" id="clarityMua">Setelah booking &amp; unggah bukti DP, admin verifikasi dalam <span data-config-text="estimatedVerificationText">2–4 jam kerja</span></div>
+      </div>
+    </div>
+
+    <!-- Indikator 6 Langkah -->
+    <nav class="booking-stepper" aria-label="Tahapan Booking" id="bookingStepper">
+      <button type="button" class="stepper-item is-active" data-step="1"><span class="stepper-num">1</span><span>Paket &amp; Add-on</span></button>
+      <button type="button" class="stepper-item" data-step="2"><span class="stepper-num">2</span><span>Tanggal</span></button>
+      <button type="button" class="stepper-item" data-step="3"><span class="stepper-num">3</span><span>Jam Layanan</span></button>
+      <button type="button" class="stepper-item" data-step="4"><span class="stepper-num">4</span><span>Data Diri</span></button>
+      <button type="button" class="stepper-item" data-step="5"><span class="stepper-num">5</span><span>Ketentuan</span></button>
+      <button type="button" class="stepper-item" data-step="6"><span class="stepper-num">6</span><span>Ringkasan</span></button>
+    </nav>
+
+    <div id="bookingLoadingState" class="state-box">
+      <div class="state-spinner" aria-hidden="true"></div>
+      <p>Menyiapkan data paket, add-on, dan kalender...</p>
+    </div>
+
+    <div id="bookingErrorState" class="state-box is-error" hidden>
+      <h2>Gagal Memuat Form Booking</h2>
+      <p id="bookingLoadErrorMsg" style="margin:0.5rem 0 1rem;"></p>
+      <button type="button" class="btn btn-solid-mauve btn-sm" id="retryBookingInit">Coba Lagi</button>
+    </div>
+
+    <div id="bookingWorkspace" class="booking-layout" hidden>
+      <!-- Kolom Kiri: Konten Langkah Aktif -->
+      <div class="booking-panel">
+        <div id="stepErrorAlert" class="alert-banner danger" role="alert" hidden></div>
+
+        <!-- STEP 1: Paket & Add-on -->
+        <section class="booking-step-pane" data-step-pane="1">
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem;">1. Pilih Paket &amp; Layanan Tambahan</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Total durasi riasan akan menentukan ketersediaan slot jam pada langkah berikutnya.
+          </p>
+
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.75rem;">Paket Utama <span style="color:#B31D38;">*</span></h3>
+          <div id="wizardPackageGrid" class="select-card-grid"></div>
+
+          <h3 style="font-size: 1.05rem; margin: 1.25rem 0 0.75rem;">Layanan Tambahan / Add-on (Opsional)</h3>
+          <div id="wizardAddonList" class="addon-check-list"></div>
+        </section>
+
+        <!-- STEP 2: Pilih Tanggal -->
+        <section class="booking-step-pane" data-step-pane="2" hidden>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem;">2. Pilih Tanggal Acara</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+            Tanggal merah/tercoret menandakan slot penuh atau studio tutup dan tidak dapat dipilih.
+          </p>
+
+          <div class="calendar-header" style="margin-bottom: 1rem;">
+            <div>
+              <h3 class="calendar-month-title" id="wizardCalTitle">-</h3>
+              <span class="calendar-year-subtitle" id="wizardCalSub">Memuat ketersediaan...</span>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="button" class="calendar-nav-btn" id="wizardCalPrev" aria-label="Bulan sebelumnya">&lt;</button>
+              <button type="button" class="calendar-nav-btn" id="wizardCalNext" aria-label="Bulan berikutnya">&gt;</button>
+            </div>
+          </div>
+
+          <div class="calendar-legend" aria-label="Legenda Kalender">
+            <div class="legend-item">
+              <span class="legend-marker available" aria-hidden="true">✓</span>
+              <span>Kosong / Tersedia</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-marker blocked" aria-hidden="true">✕</span>
+              <span>Terisi / Diblokir (merah &amp; coret)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-marker past" aria-hidden="true">—</span>
+              <span>Tanggal lalu (nonaktif)</span>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+          </div>
+
+          <div class="calendar-dates-grid" id="wizardCalGrid"></div>
+        </section>
+
+        <!-- STEP 3: Pilih Jam -->
+        <section class="booking-step-pane" data-step-pane="3" hidden>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem;">3. Pilih Jam Mulai</h2>
+          <p id="slotRuleHint" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;"></p>
+
+          <div id="timeSlotsContainer"></div>
+        </section>
+
+        <!-- STEP 4: Isi Data Diri -->
+        <section class="booking-step-pane" data-step-pane="4" hidden>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem;">4. Data Diri &amp; Lokasi Acara</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Tautan halaman pesanan unik akan dikirim ke email dan dapat Anda kirimkan ke WhatsApp Anda setelah selesai.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="inputCustomerName">Nama Lengkap <span style="color:#B31D38;">*</span></label>
+            <input type="text" id="inputCustomerName" class="form-control" placeholder="Contoh: Anindya Larasati" autocomplete="name" required>
+            <span class="field-error" id="errCustomerName"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputCustomerEmail">Alamat Email <span style="color:#B31D38;">*</span></label>
+            <input type="email" id="inputCustomerEmail" class="form-control" placeholder="contoh@email.com" autocomplete="email" required>
+            <span class="field-error" id="errCustomerEmail"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputCustomerPhone">Nomor WhatsApp Aktif <span style="color:#B31D38;">*</span></label>
+            <input type="tel" id="inputCustomerPhone" class="form-control" placeholder="Contoh: 081234567890" autocomplete="tel" required>
+            <small id="phoneNormalizedHint" style="color: var(--text-muted); font-size: 0.78rem;">Format 08xx otomatis dinormalisasi menjadi 628xx.</small>
+            <span class="field-error" id="errCustomerPhone"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputEventLocation">Alamat / Lokasi Acara <span style="color:#B31D38;">*</span></label>
+            <textarea id="inputEventLocation" class="form-control" rows="2" placeholder="Nama gedung / hotel / alamat lengkap beserta patokan..." required></textarea>
+            <span class="field-error" id="errEventLocation"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputNotes">Catatan Tambahan (Opsional)</label>
+            <textarea id="inputNotes" class="form-control" rows="2" placeholder="Preferensi look, hijab/non-hijab, alergi kulit, dll."></textarea>
+          </div>
+        </section>
+
+        <!-- STEP 5: Ketentuan -->
+        <section class="booking-step-pane" data-step-pane="5" hidden>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem;">5. Baca &amp; Setujui Ketentuan</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Ringkasan kebijakan berikut berlaku untuk pesanan Anda. Baca versi lengkap di halaman <a href="{{ url_for('client.ketentuan') }}" target="_blank" rel="noopener" style="color:var(--mauve-dark); font-weight:600; text-decoration:underline;">Ketentuan Layanan</a>.
+          </p>
+
+          <div id="termsSummaryBox" class="bank-transfer-box"></div>
+
+          <label class="addon-check-row" style="margin-top: 1rem;">
+            <input type="checkbox" id="checkboxAgreeTerms">
+            <div>
+              <strong>Saya telah membaca dan menyetujui ketentuan DP, batas pembatalan, potongan refund, dan batas ubah jadwal.</strong>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+                Saya memahami bahwa slot baru terkunci permanen setelah DP terverifikasi oleh admin MUA.
+              </div>
+            </div>
+          </label>
+          <span class="field-error" id="errAgreeTerms"></span>
+        </section>
+
+        <!-- STEP 6: Ringkasan Biaya & Kirim -->
+        <section class="booking-step-pane" data-step-pane="6" hidden>
+          <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem;">6. Ringkasan Booking &amp; Biaya Otomatis</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Periksa kembali seluruh data pesanan Anda. Setelah dikirim, sistem membuat kode pesanan dan halaman pesanan unik.
+          </p>
+
+          <div id="finalReviewBox"></div>
+        </section>
+
+        <!-- Navigasi Langkah -->
+        <div class="wizard-nav-actions">
+          <button type="button" class="btn btn-outline-mauve" id="btnWizardPrev" hidden>← Kembali</button>
+          <div style="margin-left:auto; display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-solid-mauve" id="btnWizardNext">Lanjut →</button>
+            <button type="button" class="btn btn-solid-mauve" id="btnWizardSubmit" hidden>Kirim Booking Sekarang</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Ringkasan Biaya Live -->
+      <aside class="booking-summary-aside" aria-label="Ringkasan Biaya Sementara">
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.85rem;">Ringkasan Pesanan</h3>
+        <div id="liveSummaryContent"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/booking.js') }}"></script>
+{% endblock %}
+

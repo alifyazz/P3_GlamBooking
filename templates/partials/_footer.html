@@ -1,0 +1,85 @@
+<footer class="site-footer" id="kontak">
+  <div class="container">
+    <div class="footer-top">
+      <h2 class="footer-heading">Siap booking jadwalmu?</h2>
+      <p class="footer-sub">
+        Pemesanan tanpa perlu buat akun. Cek harga transparan, pilih slot kosong secara langsung, dan pantau progres pesanan lewat tautan unik.
+      </p>
+      <div class="footer-cta-group">
+        <a href="{{ url_for('client.booking') }}" class="btn btn-white">Booking sekarang</a>
+        <a href="{{ url_for('client.lacak') }}" class="btn btn-outline-light">Lacak Pesanan</a>
+      </div>
+    </div>
+
+    <div class="footer-info-grid">
+      <div class="footer-info-col">
+        <h3 class="footer-col-title" data-config-text="businessName">GlamBooking Studio</h3>
+        <p class="footer-col-text" data-config-text="tagline">Professional Bridal, Wisuda &amp; Event Makeup Artist</p>
+        <p class="footer-col-meta">
+          <strong>Area Layanan:</strong> <span data-config-text="serviceArea">Jabodetabek</span>
+        </p>
+        <p class="footer-col-meta">
+          <strong>Studio:</strong> <span data-config-text="studioAddress">-</span>
+        </p>
+      </div>
+
+      <div class="footer-info-col">
+        <h3 class="footer-col-title">Kontak Resmi MUA</h3>
+        <ul class="footer-contact-list">
+          <li>
+            <span>WhatsApp:</span>
+            <a href="#" data-config-href="whatsapp" target="_blank" rel="noopener" data-config-text="whatsappDisplay">-</a>
+          </li>
+          <li>
+            <span>Email:</span>
+            <a href="#" data-config-href="email" data-config-text="email">-</a>
+          </li>
+          <li>
+            <span>Instagram:</span>
+            <a href="#" data-config-href="instagram" target="_blank" rel="noopener" data-config-text="instagramHandle">-</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-info-col">
+        <h3 class="footer-col-title">Navigasi Klien</h3>
+        <ul class="footer-nav-list">
+          <li><a href="{{ url_for('client.portofolio') }}">Portofolio</a></li>
+          <li><a href="{{ url_for('client.paket') }}">Paket dan Harga</a></li>
+          <li><a href="{{ url_for('client.ketentuan') }}">Ketentuan &amp; Kebijakan</a></li>
+          <li><a href="{{ url_for('client.lacak') }}">Lacak Pesanan</a></li>
+          <li><a href="{{ url_for('client.booking') }}">Booking sekarang</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2026 <span data-config-text="businessName">GlamBooking Studio</span>. Seluruh hak cipta dilindungi.
+      </div>
+      <div class="footer-socials" aria-label="Tautan Media Sosial">
+        <a href="#" data-config-href="instagram" target="_blank" rel="noopener" class="social-link" title="Instagram" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#" data-config-href="whatsapp" target="_blank" rel="noopener" class="social-link" title="WhatsApp" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </a>
+        <a href="#" data-config-href="email" class="social-link" title="Email" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+

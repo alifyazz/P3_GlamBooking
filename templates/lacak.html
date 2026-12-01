@@ -1,0 +1,74 @@
+{% extends 'layouts/client_base.html' %}
+
+{% block title %}Lacak Pesanan - GlamBooking{% endblock %}
+
+{% block content %}
+<section class="page-hero-banner">
+  <div class="container">
+    <div class="page-hero-inner">
+      <span class="section-tag">Cadangan Tanpa Login</span>
+      <h1 class="page-title">Lacak Pesanan Anda</h1>
+      <p class="page-lead">
+        Masukkan kode pesanan (<code>GB-XXXXXX</code>) bersama alamat email atau nomor WhatsApp yang digunakan saat booking.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="container">
+    <div class="booking-layout">
+      <div class="booking-panel">
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.4rem;">Cari Halaman Pesanan</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          Demi keamanan privasi, sistem mencocokkan kombinasi kode pesanan dan kontak Anda.
+        </p>
+
+        <div id="trackErrorBanner" class="alert-banner danger" role="alert" hidden></div>
+        <div id="trackLockBanner" class="alert-banner warning" role="status" hidden></div>
+
+        <form id="trackOrderForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="trackOrderCode">Kode Pesanan <span style="color:#B31D38;">*</span></label>
+            <input type="text" id="trackOrderCode" class="form-control" placeholder="Contoh: GB-104821" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="trackContact">Email atau Nomor WhatsApp <span style="color:#B31D38;">*</span></label>
+            <input type="text" id="trackContact" class="form-control" placeholder="contoh@email.com atau 081234567890" required>
+          </div>
+
+          <button type="submit" class="btn btn-solid-mauve btn-block" id="trackSubmitBtn">
+            Buka Halaman Pesanan
+          </button>
+        </form>
+      </div>
+
+      <aside class="order-card">
+        <h2 class="order-card-title">Bantuan</h2>
+        <details open>
+          <summary style="font-weight: 600; color: var(--mauve-dark); cursor: pointer; margin-bottom: 0.5rem;">
+            Tautan hilang?
+          </summary>
+          <p style="font-size: 0.88rem; color: var(--text-body); margin-bottom: 0.75rem;">
+            Jika Anda kehilangan tautan unik <code>/pesanan/...</code> atau kode pesanan <code>GB-XXXXXX</code>:
+          </p>
+          <ul class="policy-list" style="margin-bottom: 1rem;">
+            <li>Periksa kotak masuk atau folder Spam pada email yang Anda daftarkan saat booking.</li>
+            <li>Cek riwayat chat WhatsApp jika sebelumnya Anda menekan tombol <em>"Kirim tautan ke WhatsApp saya"</em>.</li>
+            <li>Masih belum ketemu? Hubungi admin MUA resmi melalui WhatsApp dengan menyebutkan nama lengkap dan tanggal acara.</li>
+          </ul>
+          <a href="#" data-config-href="whatsapp" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            Hubungi Admin via WhatsApp
+          </a>
+        </details>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/lacak.js') }}"></script>
+{% endblock %}
+
